@@ -1,0 +1,55 @@
+<div>
+  <button (click)="activeTab = 'add'">Add Vault</button>
+  <button (click)="activeTab = 'details'">Vault Details</button>
+</div>
+<br>
+<div *ngIf="activeTab === 'add'">
+  <form [formGroup]="vaultForm">
+    <div>
+      <label>Type</label>
+      <select formControlName="type">
+        <option value="">Select Type</option>
+        <option value="Email">Email</option>
+        <option value="Console">Console</option>
+      </select>
+    </div>
+    <br>
+    <div>
+      <label>Username</label>
+      <input type="text" formControlName="username" />
+    </div>
+    <br>
+    <div>
+      <label>Password</label>
+      <input type="password" formControlName="password" />
+      <button type="button" (click)="generatePassword()">
+        Genernate Password
+      </button>
+    </div>
+    <br>
+    <button type="button" (click)="submit()">Submit</button>
+  </form>
+</div>
+
+<div *ngIf="activeTab === 'details'">
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Username</th>
+        <th>Password</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of vaultRecords; let i = index">
+        <td>{{ item.type }}</td>
+        <td>{{ item.username }}</td>
+        <td>{{ item.password }}</td>
+        <td>
+          <button (click)="deleteRecord(i)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
